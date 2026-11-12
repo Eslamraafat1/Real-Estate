@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
@@ -34,7 +34,6 @@ export default function PropertiesPage() {
   const areasRef = useRef<(HTMLDivElement | null)[]>([]);
   const formRef = useRef<HTMLDivElement>(null);
 
-  const [filteredProps, setFilteredProps] = useState<Property[]>(properties);
   const [filterType, setFilterType] = useState('all');
   const [filterCity, setFilterCity] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -197,14 +196,14 @@ export default function PropertiesPage() {
     return () => clearTimeout(timer);
   }, [lang]); // Re-run GSAP when language changes to recalculate layout
 
-  // Filter Logic & Re-animation
-  useEffect(() => {
+  // Filter logic (derived state)
+  const filteredProps = useMemo<Property[]>(() => {
     let result = properties;
     if (filterType !== 'all') result = result.filter(p => p.type === filterType);
     if (filterCity !== 'all') result = result.filter(p => p.city === filterCity);
     if (filterStatus !== 'all') result = result.filter(p => p.status === filterStatus);
     if (filterBeds !== 'all') result = result.filter(p => p.bedrooms >= parseInt(filterBeds));
-    setFilteredProps(result);
+    return result;
   }, [filterType, filterCity, filterStatus, filterBeds]);
 
   useEffect(() => {

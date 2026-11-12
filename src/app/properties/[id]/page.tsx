@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -26,7 +26,6 @@ export default function PropertyDetailsPage() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [downPayment, setDownPayment] = useState(20);
   const [loanYears, setLoanYears] = useState(15);
-  const [monthlyPayment, setMonthlyPayment] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mainImageRef = useRef<HTMLImageElement>(null);
@@ -46,25 +45,23 @@ export default function PropertyDetailsPage() {
     status
   );
 
-  useEffect(() => {
-    if (property) {
-      const price = property.price;
-      const dpAmount = price * (downPayment / 100);
-      const principal = price - dpAmount;
-      const rate = 0.10 / 12; // 10% annual interest
-      const payments = loanYears * 12;
-      const x = Math.pow(1 + rate, payments);
-      const monthly = (principal * x * rate) / (x - 1);
-      setMonthlyPayment(Math.round(monthly));
-      
-      if (calcResultRef.current) {
-        gsap.fromTo(calcResultRef.current, 
-          { scale: 0.9, color: '#fff' },
-          { scale: 1, color: '#EAB308', duration: 0.3, ease: 'power2.out' }
-        );
-      }
-    }
+  const monthlyPayment = useMemo(() => {
+    if (!property) return 0;
+    const principal = property.price * (1 - downPayment / 100);
+    const rate = 0.10 / 12; // 10% annual interest
+    const payments = loanYears * 12;
+    const x = Math.pow(1 + rate, payments);
+    return Math.round((principal * x * rate) / (x - 1));
   }, [downPayment, loanYears, property]);
+
+  useEffect(() => {
+    if (calcResultRef.current) {
+      gsap.fromTo(calcResultRef.current,
+        { scale: 0.9, color: '#fff' },
+        { scale: 1, color: '#EAB308', duration: 0.3, ease: 'power2.out' }
+      );
+    }
+  }, [monthlyPayment]);
 
   useEffect(() => {
     if (!property || !containerRef.current) return;

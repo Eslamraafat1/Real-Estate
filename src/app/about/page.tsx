@@ -2,13 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { teamMembers } from '@/data/properties';
 import { useLanguage } from '@/context/LanguageContext';
 import {
-  Globe, Share2, MessageCircle, Star, Target, Heart, Eye, Award, Lightbulb, Trophy, Users, Quote
+  Globe, Share2, MessageCircle, Star, Target, Heart, Eye, Award, Lightbulb, Trophy, Quote
 } from 'lucide-react';
 import styles from './page.module.css';
 

@@ -32,8 +32,8 @@ export default function ContactPage() {
       );
 
       // 2. Section Reveals
-      const revealSections = gsap.utils.toArray('.reveal-section');
-      revealSections.forEach((section: any) => {
+      const revealSections = gsap.utils.toArray<HTMLElement>('.reveal-section');
+      revealSections.forEach((section) => {
         gsap.fromTo(section,
           { y: 50, opacity: 0 },
           {
@@ -59,7 +59,7 @@ export default function ContactPage() {
       });
 
       // 4. Stacking Cards
-      let mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
       mm.add("(min-width: 993px)", () => {
         const cards = stackCardsRef.current;
         if (cards.length > 0) {

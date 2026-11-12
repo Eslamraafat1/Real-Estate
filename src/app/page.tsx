@@ -78,7 +78,7 @@ const customFaqs = [
   { id: 5, qEn: 'Do fees include VAT?', qAr: 'هل الرسوم تشمل ضريبة القيمة المضافة؟', aEn: 'All prices shown on our website do not include VAT unless explicitly stated.', aAr: 'جميع الأسعار المعروضة على موقعنا غير شاملة لضريبة القيمة المضافة ما لم يُنص على ذلك صراحة.' },
 ];
 
-const translateType = (type: string, t: any) => {
+const translateType = (type: string, t: (en: string, ar: string) => string) => {
   if (type === 'فيلا' || type === 'Villa') return t('Villa', 'فيلا');
   if (type === 'شقة' || type === 'Apartment') return t('Apartment', 'شقة');
   if (type === 'بنتهاوس' || type === 'Penthouse') return t('Penthouse', 'بنتهاوس');
@@ -87,7 +87,7 @@ const translateType = (type: string, t: any) => {
   return t(type, type);
 };
 
-const translateStatus = (status: string, t: any) => {
+const translateStatus = (status: string, t: (en: string, ar: string) => string) => {
   if (status === 'للبيع' || status === 'For Sale') return t('For Sale', 'للبيع');
   if (status === 'للإيجار' || status === 'For Rent') return t('For Rent', 'للإيجار');
   return t(status, status);
@@ -109,8 +109,8 @@ export default function HomePage() {
     const ctx = gsap.context(() => {
       
       // 1. Stats Counter
-      const statNumbers = gsap.utils.toArray('.stat-value');
-      statNumbers.forEach((stat: any) => {
+      const statNumbers = gsap.utils.toArray<HTMLElement>('.stat-value');
+      statNumbers.forEach((stat) => {
         const targetValue = parseInt(stat.getAttribute('data-value') || '0', 10);
         gsap.to(stat, {
           innerText: targetValue,
@@ -468,7 +468,7 @@ export default function HomePage() {
                     <Star key={i} size={16} fill={i < tData.stars ? '#EAB308' : 'none'} color="#EAB308" />
                   ))}
                 </div>
-                <p className={styles.quote}>"{t(tData.quoteEn, tData.quoteAr)}"</p>
+                <p className={styles.quote}>&quot;{t(tData.quoteEn, tData.quoteAr)}&quot;</p>
                 <div className={styles.authorInfo}>
                   <Image src={tData.avatar} alt={t(tData.nameEn, tData.nameAr)} width={50} height={50} className={styles.avatar} unoptimized={true} />
                   <div>
